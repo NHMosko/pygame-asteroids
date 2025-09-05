@@ -26,6 +26,8 @@ def main():
     dt = 0
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
     
+    score = 0
+
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     while True:
         for event in pygame.event.get():
@@ -40,13 +42,15 @@ def main():
                 if shot.is_colliding(asteroid):
                     shot.kill()
                     asteroid.split()
+                    score += 1
             if player.is_colliding(asteroid):
-                print("Game over!")
+                print(f"Game over! score: {round(score, 2)}")
                 return
 
         for drawable in drawables:
             drawable.draw(screen)
 
+        score += 1/100
         pygame.display.flip()
         dt = clock.tick(60)/1000
 
